@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Карта зон равных ошибок</title>
+  <link rel="icon" href="globe.png">
+  <!-- <script defer src="vendors-node_modules_css-loader_dist_cjs_js_node_modules_ol_ol_css-node_modules_style-loader_-e6545f.bundle.js"></script> -->
+  <script defer src="index.bundle.js"></script></head>
+
+</head>
+
+<body>
+  <div id='map'>
+    <div class="wrapper">
+        <button id="mode-button" class="mode-button">Создать точку</button>
+        <button id="finish-polygon-button" class="finish-polygon-button">Завершить полигон</button>
+        <button id="delete-feature-button" class="delete-feature-button">Удалить фигуру</button>
+
+        <label for="radius-slider" class="radius-slider-label">
+          Радиус маски: 
+          <input type="range" id="radius-slider" class="radius-slider" min="0.1" max="10" step="0.01" value="1">
+          <span id="radius-slider-value" class="radius-slider-value"></span>
+        </label>
+
+        <label for="show-numbers-checkbox" class="show-numbers-checkbox-label">
+          Показать числа
+          <input type="checkbox" checked id="show-numbers-checkbox" class="show-numbers-checkbox">
+        </label>
+
+      <select title="map-view" id="map-source-select" class="map-source-select">
+        <option value="OSM">Open Street Map</option>
+        <option value="SAT">Спутник</option>
+      </select>
+
+      <select id="layer-select", class="layer-select">
+        <option value="error-zones">Зоны равных точностей</option>
+        <option value="polygon">Полигон</option>
+        <option value="flight-zone">Зона полётов</option>
+        <option value="points">Точки</option>
+        <option value="all">Показать все слои</option>
+        <option value="none">Скрыть все слои</option>
+      </select>     
+      <div id="color-picker" class="color-picker"></div>
+    </div>
+  </div>
+</body>
+</html>
